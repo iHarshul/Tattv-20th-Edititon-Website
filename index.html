@@ -600,6 +600,31 @@ body.menu-open #scrim{opacity:1;pointer-events:auto}
 .cbar h3{text-align:center}
 .cbar a{justify-content:center}
 @media(max-width:700px){.cbar{padding:10px 0}.cbar .wrap{gap:8px 8px}.cbar h3{width:100%;margin:0}.cbar a{min-height:36px;font-size:13.5px}}
+
+/* ===== seamless sections ===== */
+.sec+.sec::before{display:none!important}
+.ban canvas{-webkit-mask-image:linear-gradient(#000 45%,transparent 100%);mask-image:linear-gradient(#000 45%,transparent 100%)}
+.ban{background:radial-gradient(ellipse at 50% 100%,rgba(23,179,176,.22),transparent 70%),linear-gradient(#e2f6f5,rgba(243,251,251,0) 92%)!important}
+@media(max-aspect-ratio:1/1){.hero{background:transparent!important}.vbox::before{background:linear-gradient(to bottom,transparent 60%,rgba(243,251,251,.9))}}
+.sec{padding:88px 0}
+.sec+.sec{margin-top:-1px}
+
+/* ===== countdown: themed glass tiles ===== */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes cdspin{to{--ang:360deg}}
+@keyframes cdflip{from{transform:rotateX(-80deg) translateY(-6px);opacity:0}60%{opacity:1}}
+@keyframes cdbreath{0%,100%{box-shadow:0 12px 30px rgba(15,155,154,.22),inset 0 0 22px rgba(255,255,255,.7)}50%{box-shadow:0 16px 38px rgba(200,150,45,.3),inset 0 0 26px rgba(255,255,255,.85)}}
+.cd{gap:16px;perspective:700px}
+.cd>div{position:relative;width:126px;padding:16px 0 14px;border:0!important;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(226,246,245,.72))!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:cdbreath 4.8s ease-in-out infinite;overflow:hidden;isolation:isolate}
+.cd>div:nth-child(2){animation-delay:.6s}.cd>div:nth-child(3){animation-delay:1.2s}.cd>div:nth-child(4){animation-delay:1.8s}
+.cd>div::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;background:conic-gradient(from var(--ang),#17b3b0,#f0d58a,#c8962d,#17b3b0 55%,#0f9b9a,#17b3b0);animation:cdspin 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2}
+.cd>div::before{left:0!important;right:0!important;top:auto!important;bottom:0;height:3px!important;width:calc(var(--p,0)*100%);border-radius:0 3px 3px 0;background:linear-gradient(90deg,#17b3b0,#e8c56a)!important;box-shadow:0 0 10px rgba(200,150,45,.6)!important;transition:width .9s linear;z-index:1}
+.cd b{font:800 40px/1.15 var(--oc);background:linear-gradient(180deg,#083f45,#0f9b9a 70%,#0b6b6d);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;transform-origin:50% 100%;position:relative}
+.cd b.tk{animation:cdflip .5s cubic-bezier(.2,.8,.2,1)}
+.cd span{font:700 12px var(--rj);letter-spacing:.3em;color:#a87814!important}
+.cd>div:hover{transform:translateY(-4px) scale(1.03)}
+@media(max-width:640px){.cd{gap:8px}.cd>div{width:76px;padding:11px 0 9px;border-radius:14px}.cd b{font-size:25px}.cd span{font-size:9.5px;letter-spacing:.14em}}
+@media(prefers-reduced-motion:reduce){.cd>div,.cd>div::after{animation:none}}
 </style></head><body>
 <div id="boot"><div class="bx"><div class="rg"><img alt="" src="img/logo.webp"></div><b>INITIALISING</b><i></i></div></div>
 <header class="notch" id="notch">
@@ -697,7 +722,7 @@ const CONV=["Palash Shinde","Convenor","Tattv 20th Edition","palash"];
 const VERT=[
 {n:"Program & Events",h:[["Harsh Anchan","harsh"],["Ishita Goyal","ishita"]],m:[["Yash Jethwa","yash"],["Aakash Pritam","aakash"],["Prathamesh Kadam","prathamesh"],["Sameer Morey","sameer"],["Harsh Shah","harshs"],["Sushant Nikam","sushant"],["Aditya Shinde","aditya"],["Chinmay Kadam","chinmay"]]},
 {n:"Registrations",h:[["Vatsal Shah","vatsal"]],m:[["Avnish Argade","avnish"],["Raghvendra Kothekar","raghvendra"],["Rohan Thorat","rohan"],["Kaustubh Khonde","kaustubh"],["Pavan Gudivada","pavan"],["Ghanshyam Kariya","ghanshyam"],["Karan Gujaran","karan"]]},
-{n:"IT & Infra",h:[["Shubh","shubh"]],m:[["Harshul Kumar","harshul"],["Jaynesh Shah","jaynesh"],["Pratik Ghosh","pratik"]]},
+{n:"IT & Infra",h:[["Shubh","shubh"]],m:[["Harshul","harshul"],["Jaynesh Shah","jaynesh"],["Pratik Ghosh","pratik"]]},
 {n:"Logistics & Hospitality",h:[["Susmeeth PS","susmeeth"]],m:[["Chandhini B","chandhini"],["Aparup Sen","aparup"],["Anurag Samal","anurag"]]},
 {n:"Venue",h:[["Varsha V","varsha"]],m:[["N Doolam","doolam"],["Vikram Vysnav","vysnav"],["Sankaran T","sankaran"],["Charitha Chirumamilla","charitha"]]},
 {c:1,n:"Decorations",h:[["Shantanu Srivastava","shantanu"]],m:[["Srishti Sharma","srishti"]]},
@@ -777,7 +802,7 @@ home:()=>`<section class="hero" id="hero"><div class="vbox"><div class="vl" id="
  ${PANELS.map(([n,a])=>`<div class="lab rv">Speakers</div>${hd("// Panel",`Panel Discussion <em class="gold">${n}</em>`)}${sps(a,"sg")}`).join("")}</div></section>
 <section class="sec"><div class="wrap">${hd("// Tattv 19th Edition","Past <em class='gold'>Glimpses</em>")}</div>${glim()}</section>
 <section class="sec"><div class="wrap">${hd("// 13 Tracks","Sub-<em class='gold'>Themes</em>")}${sub()}</div></section>`+regSec(),
-"about-siom":()=>ban("About SIOM")+`<section class="sec"><div class="wrap"><div class="two"><div class="gl txt rv l"><h2 class="al">About <em>SIOM</em></h2><p>Symbiosis Institute of Operations Management (SIOM) under the umbrella of Symbiosis International (Deemed University) is a leading institution in the field of Operations Management. Located in the industrial area of the city of Nashik, SIOM has a carefully crafted curriculum based on the industrial demands which makes it a key player in shaping the minds of young engineers to brilliant techno-managers as they stay on par with the current business environment. With this dynamic course curriculum and live industry projects and certifications, the students of SIOM get a perfect blend of practical and analytical skills further developing them as convergent thinkers and business leaders of the future.</p></div><div class="vis rv"><div class="fr"><img alt="SIOM campus" src="${IMG.bld}"></div></div></div></div></section>
+"about-siom":()=>`<section class="sec" style="padding-top:150px"><div class="wrap"><div class="two"><div class="gl txt rv l"><h2 class="al">About <em>SIOM</em></h2><p>Symbiosis Institute of Operations Management (SIOM) under the umbrella of Symbiosis International (Deemed University) is a leading institution in the field of Operations Management. Located in the industrial area of the city of Nashik, SIOM has a carefully crafted curriculum based on the industrial demands which makes it a key player in shaping the minds of young engineers to brilliant techno-managers as they stay on par with the current business environment. With this dynamic course curriculum and live industry projects and certifications, the students of SIOM get a perfect blend of practical and analytical skills further developing them as convergent thinkers and business leaders of the future.</p></div><div class="vis rv"><div class="fr"><img alt="SIOM campus" src="${IMG.bld}"></div></div></div></div></section>
 <section class="sec"><div class="wrap dir"><div class="frame rv l"><img loading="lazy" decoding="async" alt="Dr. Vandana Sonwaney" src="${IMG.dir}"></div><div class="rv"><h2 class="al">Director’s <em>Desk</em></h2><h3>Dr. Vandana Sonwaney</h3><p class="ds" style="margin-bottom:22px">Director SIOM, Nashik, India</p><h4>Director's Message</h4><p>SIOM a unique institution under the banner of Symbiosis, is a competency building institute, just a decade old, with phenomenal achievements. 100% placement at above industry average package is only one of the highlights of its achievements. Its students "wear many hats" as versatile, adaptable and multitalented and some one who has a rich and successful life and career. SIOM's innovative curriculum will challenge your thinking and introduce you to multiple business perspectives to build the foundation you need to be an effective Techno-Business Manager and a leader.</p><a class="inb" target="_blank" rel="noopener" href="https://www.linkedin.com/in/vandana-sonwaney-3926917/"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><span>LinkedIn</span><span class="ar">&rarr;</span></a></div></div></section>`,
 team:()=>ban("Team")+`<section class="sec"><div class="wrap wide">${hd("// Guidance","Faculty")}${sps([["Madan Jagtap","Faculty","SIOM Nashik","",1]])}<div style="height:64px"></div>${hd("// Leading Tattv","<em class='gold'>Convenor</em>")}${sps([CONV])}<div style="height:70px"></div>${hd("// 20th Edition","Our <em class='gold'>Verticals</em>")}${vlist()}</div></section>`,
 "previous-edition":()=>ban("Previous Edition")+`<section class="sec"><div class="wrap"><div class="lab rv" style="margin-top:0">Tattv 19th Edition · Utkarshan</div>${hd("// Keynote","Keynote <em class='gold'>Speakers</em>")}${sps(PREV.key,"sg")}
@@ -794,7 +819,7 @@ $("#fl").innerHTML=["home","about-siom","team","registrations","contact-us"].map
 let prevCd="";
 function tick(){const e=$("#cd");if(!e)return;const s=Math.max(0,Math.floor((EVENT_DATE-new Date())/1000));const v=[["Days",Math.floor(s/86400)],["Hours",Math.floor(s%86400/3600)],["Minutes",Math.floor(s%3600/60)],["Seconds",s%60]].map(x=>[x[0],String(x[1]).padStart(2,"0")]);
  if(e.children.length!==4)e.innerHTML=v.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
- v.forEach((x,i)=>{const b=e.children[i].firstChild;if(b.textContent!==x[1]){b.textContent=x[1];b.classList.remove("tk");void b.offsetWidth;b.classList.add("tk")}})}
+ e.children[3].style.setProperty("--p",(s%60)/60);e.children[0].style.setProperty("--p",1);v.forEach((x,i)=>{const b=e.children[i].firstChild;if(b.textContent!==x[1]){b.textContent=x[1];b.classList.remove("tk");void b.offsetWidth;b.classList.add("tk")}})}
 /* particle network (inner banners) & hero sparkles */
 let raf=0,stopAnim=()=>{};
 function net(cv,{n=70,dist=150,speed=.25}={}){
