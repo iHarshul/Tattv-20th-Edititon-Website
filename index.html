@@ -657,6 +657,13 @@ body.menu-open #scrim{opacity:1;pointer-events:auto}
 
 .spl{position:relative;padding:0}.spl img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);max-width:none;max-height:none;object-fit:contain}
 .spm-i{position:relative;padding:0}.spm-i img{position:absolute;inset:14px 18px;width:calc(100% - 36px);height:calc(100% - 28px);max-width:none;max-height:none;object-fit:contain}
+
+/* footer: bigger logo, vertically centred in the left column, no social icons */
+.fg>div:first-child{align-self:center;display:flex;align-items:center;justify-content:flex-start;min-height:100%}
+.lgs.fl{width:270px;margin-bottom:0}
+@media(max-width:860px){.fg>div:first-child{justify-content:center}.lgs.fl{width:220px}}
+
+footer .lgs.fl .flogo{width:100%;height:auto}
 </style></head><body>
 <div id="boot"><div class="bx"><div class="rg"><img alt="" src="img/logo.webp"></div><b>INITIALISING</b><i></i></div></div>
 <header class="notch" id="notch">
@@ -670,8 +677,7 @@ body.menu-open #scrim{opacity:1;pointer-events:auto}
 <div class="cbar"><div class="wrap"><h3>Contact Us</h3>
  <a href="tel:02532376107">&#9990; (0253) 2376107</a><a href="tel:02532376108">&#9990; (0253) 2376108</a><a href="tel:02532379959">&#9990; (0253) 2379959</a><a href="mailto:tattv@siom.in">&#9993; tattv@siom.in</a></div></div>
 <footer><div class="wrap"><div class="fg">
- <div><span class="lgs fl"><i class="sp a"></i><i class="sp b"></i><i class="sp c"></i><img class="flogo" loading="lazy" decoding="async" alt="Tattv 20th Edition" src="img/logo.webp"></span>
-  <div class="soc"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">X</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a></div></div>
+ <div><span class="lgs fl"><i class="sp a"></i><i class="sp b"></i><i class="sp c"></i><img class="flogo" loading="lazy" decoding="async" alt="Tattv 20th Edition" src="img/logo.webp"></span></div>
  <div><h4>Quick Links</h4><ul id="fl"></ul></div>
  <div><p class="addr">Symbiosis Institute of Operations Management Plot No.A-23, Shravan Sector, New Cidco, Nashik, Maharashtra - 422008</p>
   <div class="mapx"><div class="mfb" aria-hidden="true"><svg viewBox="0 0 400 350" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-linecap="round"><path d="M-10 250 Q120 200 210 170 T410 90" stroke-width="10"/><path d="M60 -10 Q110 120 190 175 T300 360" stroke-width="8"/><path d="M-10 120 Q150 130 260 60 T410 30" stroke-width="5"/><path d="M300 -10 Q330 140 410 210" stroke-width="5"/><path d="M-10 320 Q140 300 240 330" stroke-width="5"/></g><g fill="#ffffff" fill-opacity=".07"><rect x="30" y="40" width="70" height="50" rx="8"/><rect x="250" y="210" width="90" height="60" rx="8"/><rect x="290" y="100" width="60" height="45" rx="8"/><rect x="40" y="260" width="80" height="45" rx="8"/></g></svg><i class="pin"></i><span>Loading live map…</span></div><iframe title="SIOM Nashik – live map" referrerpolicy="no-referrer-when-downgrade" allowfullscreen data-src="https://www.google.com/maps?q=Symbiosis+Institute+of+Operations+Management+Nashik&output=embed&z=15"></iframe></div></div>
