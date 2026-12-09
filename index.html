@@ -631,6 +631,32 @@ body.menu-open #scrim{opacity:1;pointer-events:auto}
 .hero .in{gap:10px;margin-bottom:0}
 .hero .k2{margin-bottom:2px}
 @media(max-aspect-ratio:1/1){.hero{padding-bottom:12px!important}}
+
+/* ===== sponsors ===== */
+.spg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;margin-top:40px}
+.spg.big{grid-template-columns:repeat(auto-fit,minmax(300px,420px));justify-content:center;gap:34px}
+.spc{position:relative;text-align:center;padding:22px 20px 20px;border-radius:20px;background:linear-gradient(160deg,#fff,rgba(226,246,245,.7));border:1px solid rgba(15,155,154,.25);box-shadow:0 10px 30px rgba(15,155,154,.12);overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
+.spc::before{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);transition:left .8s;pointer-events:none}
+.spc:hover{transform:translateY(-8px);border-color:rgba(200,150,45,.6);box-shadow:0 18px 44px rgba(15,155,154,.22),0 0 0 1px rgba(200,150,45,.25)}
+.spc:hover::before{left:130%}
+.spl{height:130px;display:grid;place-items:center;background:#fff;border-radius:14px;padding:14px;margin-bottom:16px}
+.spc.big .spl{height:170px}
+.spl img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .5s}.spc:hover .spl img{transform:scale(1.06)}
+.spc h4{margin:0;font:700 17px var(--oc);letter-spacing:.06em;color:var(--ink)}
+.spc.big h4{font-size:21px}
+.spc small{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:20px;font:700 12px var(--rj);letter-spacing:.16em;text-transform:uppercase;color:#8a5d0a;background:linear-gradient(90deg,rgba(232,197,106,.28),rgba(232,197,106,.12));border:1px solid rgba(200,150,45,.4)}
+.spm{margin:40px 0 34px}.spm>div{gap:26px;animation-duration:38s;align-items:center}
+.spm-i{flex:none;width:200px;height:110px;display:grid;place-items:center;padding:14px 20px;background:#fff;border:1px solid rgba(15,155,154,.22);border-radius:16px;box-shadow:0 8px 22px rgba(15,155,154,.1);transition:transform .35s}
+.spm-i:hover{transform:translateY(-5px)}.spm-i img{max-width:100%;max-height:100%;object-fit:contain}
+@media(max-width:700px){.spg{grid-template-columns:repeat(2,1fr);gap:14px}.spg.big{grid-template-columns:1fr;gap:18px}.spl{height:96px;padding:10px}.spc{padding:14px 12px}.spc h4{font-size:14px}.spc small{font-size:10.5px;padding:3px 10px;letter-spacing:.1em}.spm-i{width:150px;height:84px}}
+
+.spl{overflow:hidden}.spl img{width:100%;height:100%;object-fit:contain}
+.spg:not(.big){display:flex;flex-wrap:wrap;justify-content:center;gap:26px}.spg:not(.big)>.spc{width:240px}
+.spg.big>.spc{width:100%}
+@media(max-width:700px){.spg:not(.big){display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.spg:not(.big)>.spc{width:auto}.spg:not(.big)>.spc:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}}
+
+.spl{position:relative;padding:0}.spl img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);max-width:none;max-height:none;object-fit:contain}
+.spm-i{position:relative;padding:0}.spm-i img{position:absolute;inset:14px 18px;width:calc(100% - 36px);height:calc(100% - 28px);max-width:none;max-height:none;object-fit:contain}
 </style></head><body>
 <div id="boot"><div class="bx"><div class="rg"><img alt="" src="img/logo.webp"></div><b>INITIALISING</b><i></i></div></div>
 <header class="notch" id="notch">
@@ -745,6 +771,9 @@ const SIL=`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" heigh
 const LI_SVG=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a66c2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`;
 const sp=([n,r,c,k,ok])=>`<div class="sp${k||ok?"":" tbd"}"><div class="pho"><div class="im">${k?`<img loading="lazy" decoding="async" alt="${n}" src="${IMG[k]}">`:SIL}${LIN[k]?`<a class="li" target="_blank" rel="noopener noreferrer" href="${LIN[k]}" aria-label="${n} on LinkedIn"><span>${LI_SVG}</span></a>`:""}</div></div><h4>${n}</h4>${r?`<p>${r}</p>`:""}${c?`<small>${c}</small>`:""}</div>`;
 const sps=(a,c="")=>`<div class="sps ${c}" style="--n:${a.length}">${a.map(x=>`<div class="rv">${sp(x)}</div>`).join("")}</div>`;
+const SPONS=[["Khushi Honda","Co-Title Partner","khushi-honda"],["Khushi Kia","Co-Title Partner","khushi-kia"],["Outlook Business","Media Partner","outlook-business"],["The Momo Hub","Food Partner","momo-hub"],["Swabhis","Food Partner","swabhis"],["ED Times","Blog Partner","ed-times"],["Radio Vishwas","Radio Partner","radio-vishwas"],["Italian Ecstasy","Food Partner","italian-ecstasy"],["Shriram Finance","Finance Partner","shriram-finance"],["Unstop","Outreach Partner","unstop"],["KnowAFest","Campus Fest Partner","knowafest"],["Campus Times Pune","Media Partner","campus-times"],["Upahaar","Gifting Partner","upahaar"]];
+const spCard=(n,t,f,big)=>`<div class="spc${big?" big":""} rv"><div class="spl"><img loading="lazy" decoding="async" alt="${n} logo" src="img/sp-${f}.webp"></div><h4>${n}</h4><small>${t}</small></div>`;
+const spMarq=()=>{const r=SPONS.map(([n,t,f])=>`<div class="spm-i" title="${n}"><img loading="lazy" decoding="async" alt="${n}" src="img/sp-${f}.webp"></div>`).join("");return `<div class="mq spm"><div>${r}${r}</div></div>`};
 const hd=(k,t)=>`<div class="hd rv"><span class="kk">${k}</span><h2 class="t">${t}</h2></div>`;
 const regBtn=(t,c="pill")=>`<a class="${c==="pill"?"pill":"b"}" ${REG_URL?`target="_blank" rel="noopener" href="${REG_URL}"`:`href="#registrations"`}>${t}${c==="pill"?" <b>»</b>":""}</a>`;
 const ban=t=>`<section class="ban"><canvas class="cv"></canvas><h1>${t}</h1><small>HOME // ${t.toUpperCase()}</small></section>`;
@@ -807,6 +836,7 @@ home:()=>`<section class="hero" id="hero"><div class="vbox"><div class="vl" id="
 <section class="sec"><div class="wrap wide">${hd("// 01 · Keynote","Keynote <em class='gold'>Speakers</em>")}${sps(KEYNOTE,"sg")}
  ${PANELS.map(([n,a])=>`<div class="lab rv">Speakers</div>${hd("// Panel",`Panel Discussion <em class="gold">${n}</em>`)}${sps(a,"sg")}`).join("")}</div></section>
 <section class="sec"><div class="wrap">${hd("// Tattv 19th Edition","Past <em class='gold'>Glimpses</em>")}</div>${glim()}</section>
+<section class="sec"><div class="wrap">${hd("// Partners","Our <em class='gold'>Sponsors</em>")}</div>${spMarq()}<div class="wrap" style="text-align:center"><a class="pill" href="#sponsors">View all sponsors <span>&rarr;</span></a></div></section>
 <section class="sec"><div class="wrap">${hd("// 13 Tracks","Sub-<em class='gold'>Themes</em>")}${sub()}</div></section>`+regSec(),
 "about-siom":()=>`<section class="sec" style="padding-top:150px"><div class="wrap"><div class="two"><div class="gl txt rv l"><h2 class="al">About <em>SIOM</em></h2><p>Symbiosis Institute of Operations Management (SIOM) under the umbrella of Symbiosis International (Deemed University) is a leading institution in the field of Operations Management. Located in the industrial area of the city of Nashik, SIOM has a carefully crafted curriculum based on the industrial demands which makes it a key player in shaping the minds of young engineers to brilliant techno-managers as they stay on par with the current business environment. With this dynamic course curriculum and live industry projects and certifications, the students of SIOM get a perfect blend of practical and analytical skills further developing them as convergent thinkers and business leaders of the future.</p></div><div class="vis rv"><div class="fr"><img alt="SIOM campus" src="${IMG.bld}"></div></div></div></div></section>
 <section class="sec"><div class="wrap dir"><div class="frame rv l"><img loading="lazy" decoding="async" alt="Dr. Vandana Sonwaney" src="${IMG.dir}"></div><div class="rv"><h2 class="al">Director’s <em>Desk</em></h2><h3>Dr. Vandana Sonwaney</h3><p class="ds" style="margin-bottom:22px">Director SIOM, Nashik, India</p><h4>Director's Message</h4><p>SIOM a unique institution under the banner of Symbiosis, is a competency building institute, just a decade old, with phenomenal achievements. 100% placement at above industry average package is only one of the highlights of its achievements. Its students "wear many hats" as versatile, adaptable and multitalented and some one who has a rich and successful life and career. SIOM's innovative curriculum will challenge your thinking and introduce you to multiple business perspectives to build the foundation you need to be an effective Techno-Business Manager and a leader.</p><a class="inb" target="_blank" rel="noopener" href="https://www.linkedin.com/in/vandana-sonwaney-3926917/"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><span>LinkedIn</span><span class="ar">&rarr;</span></a></div></div></section>`,
@@ -815,12 +845,13 @@ team:()=>ban("Team")+`<section class="sec"><div class="wrap wide">${hd("// Guida
  <div class="lab rv">Speakers</div>${hd("// Panel","Panel Discussion <em class='gold'>TechnoTarang</em>")}${sps(PREV.p1,"sg")}<div class="lab rv">Speakers</div>${hd("// Panel","Panel Discussion <em class='gold'>Utpaadan360</em>")}${sps(PREV.p2,"sg")}</div></section>
 <section class="sec"><div class="wrap">${hd("// Tattv 19th Edition","Past <em class='gold'>Glimpses</em>")}</div>${glim()}</section>`,
 agenda:()=>ban("Event Agenda")+`<section class="sec"><div class="wrap"><div class="lab rv" style="margin-top:0">19 December 2026</div><div class="emp">Event agenda will be shared soon</div></div></section>`,
-sponsors:()=>ban("Sponsors")+`<section class="sec"><div class="wrap">${hd("// Partners","Our <em class='gold'>Sponsors</em>")}<div class="sponsors">${Array.from({length:6},()=>`<div class="gl card2 rv">Sponsor logo</div>`).join("")}</div></div></section>`,
+sponsors:()=>ban("Sponsors")+`<section class="sec"><div class="wrap">${hd("// Partners","Co-Title <em class='gold'>Partners</em>")}<div class="spg big">${SPONS.filter(x=>x[1]==="Co-Title Partner").map(x=>spCard(...x,1)).join("")}</div></div></section>
+<section class="sec"><div class="wrap">${hd("// With us","Our <em class='gold'>Partners</em>")}<div class="spg">${SPONS.filter(x=>x[1]!=="Co-Title Partner").map(x=>spCard(...x)).join("")}</div></div></section>`,
 registrations:()=>ban("Registrations")+regSec(),
 "contact-us":()=>ban("Contact Us")+`<section class="sec"><div class="wrap">${hd("// Reach us","Get in <em class='gold'>Touch</em>")}<div class="ct"><div class="gl card2 rv"><h4>Phone</h4>(0253) 2376107<br>(0253) 2376108<br>(0253) 2379959</div><div class="gl card2 rv"><h4>Email</h4><a href="mailto:tattv@siom.in">tattv@siom.in</a></div><div class="gl card2 rv"><h4>Address</h4>Symbiosis Institute of Operations Management, Plot No.A-23, Shravan Sector, New Cidco, Nashik, Maharashtra - 422008</div></div></div></section>`};
 const L={home:"Home","about-siom":"About SIOM",team:"Team","previous-edition":"Previous Edition",agenda:"Event Agenda",registrations:"Registrations",sponsors:"Sponsors","contact-us":"Contact Us"};
 $("#nav").innerHTML=Object.keys(L).map(k=>`<a href="#${k}" data-k="${k}">${L[k]}</a>`).join("");
-$("#fl").innerHTML=["home","about-siom","team","registrations","contact-us"].map(k=>`<li><a href="#${k}">${L[k]}</a></li>`).join("");
+$("#fl").innerHTML=["home","about-siom","team","registrations","sponsors","contact-us"].map(k=>`<li><a href="#${k}">${L[k]}</a></li>`).join("");
 /* countdown with tick animation */
 let prevCd="";
 function tick(){const e=$("#cd");if(!e)return;const s=Math.max(0,Math.floor((EVENT_DATE-new Date())/1000));const v=[["Days",Math.floor(s/86400)],["Hours",Math.floor(s%86400/3600)],["Minutes",Math.floor(s%3600/60)],["Seconds",s%60]].map(x=>[x[0],String(x[1]).padStart(2,"0")]);
