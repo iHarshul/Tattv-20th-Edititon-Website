@@ -699,8 +699,8 @@ footer .lgs.fl .flogo{width:100%;height:auto}
 .fvs svg{animation:rollz 5.5s ease-in-out infinite}.fvp svg{animation:bankz 7s ease-in-out infinite}
 @keyframes rollz{50%{transform:rotate(1.4deg)}}@keyframes bankz{50%{transform:rotate(-2deg)}}
 /* realistic railway: ballast, sleepers and two steel rails */
-.trk.rail{border:0;background:radial-gradient(circle closest-side,transparent calc(100% - 1.68cqw),#e4e7e9 calc(100% - 1.68cqw),#e4e7e9 calc(100% - .53cqw),transparent calc(100% - .53cqw))}
-.trk.rail::before,.trk.rail::after{content:"";position:absolute;border-radius:50%;border:.22cqw solid #b9bfc4;box-sizing:border-box}
+.trk.rail{border:0;background:radial-gradient(circle closest-side,transparent calc(100% - 1.68cqw),rgba(232,232,232,.5) calc(100% - 1.68cqw),rgba(232,232,232,.5) calc(100% - .53cqw),transparent calc(100% - .53cqw))}
+.trk.rail::before,.trk.rail::after{content:"";position:absolute;border-radius:50%;border:1.5px solid #E8E8E8;box-sizing:border-box}
 .trk.rail::before{inset:.42cqw}.trk.rail::after{inset:1.57cqw}
 /* water: depth gradient with drifting wave crests */
 .trk.sea{border:0;background:radial-gradient(circle closest-side,transparent calc(100% - var(--t)*1cqw),rgba(22,128,175,.42) calc(100% - var(--t)*1cqw),rgba(64,178,208,.5) calc(100% - var(--t)*.5cqw),rgba(22,128,175,.42) 100%)}
