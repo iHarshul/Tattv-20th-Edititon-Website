@@ -672,6 +672,11 @@ footer .lgs.fl .flogo{width:100%;height:auto}
 /* separate stacked section headings from the content above */
 .sps+.hd{margin-top:84px}
 @media(max-width:700px){.sps+.hd{margin-top:60px}}
+/* perf */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+.mq>div{will-change:transform}
+/* freeze decorative loops while scrolling */
+.scrolling :is(.gold,h2.al em,h2.t em,.hd em,.hero .k2,.lgs,.cd,.bh,.orb,.art,.pho,.pill,.pc),.scrolling :is(.gold,h2.al em,h2.t em,.hd em,.hero .k2,.lgs,.cd,.bh,.orb,.art,.pho,.pill,.pc)::before,.scrolling :is(.gold,h2.al em,h2.t em,.hd em,.hero .k2,.lgs,.cd,.bh,.orb,.art,.pho,.pill,.pc)::after,.scrolling :is(.gold,h2.al em,h2.t em,.hd em,.hero .k2,.lgs,.cd,.bh,.orb,.art,.pho,.pill,.pc) *,.scrolling :is(.gold,h2.al em,h2.t em,.hd em,.hero .k2,.lgs,.cd,.bh,.orb,.art,.pho,.pill,.pc) *::before,.scrolling :is(.gold,h2.al em,h2.t em,.hd em,.hero .k2,.lgs,.cd,.bh,.orb,.art,.pho,.pill,.pc) *::after{animation-play-state:paused!important}
 </style></head><body>
 <div id="boot"><div class="bx"><div class="rg"><img alt="" src="img/logo.webp"></div><b>INITIALISING</b><i></i></div></div>
 <header class="notch" id="notch">
@@ -882,7 +887,7 @@ function net(cv,{n=70,dist=150,speed=.25}={}){
  const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!still)loop()});io.observe(cv);let on=true;
  function frame(){x.clearRect(0,0,W,H);
   for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
-  for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<dist){x.strokeStyle=`rgba(15,150,150,${(1-d/dist)*.38})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;if(d2<dist*dist){const d=Math.sqrt(d2);x.strokeStyle=`rgba(15,150,150,${(1-d/dist)*.38})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
    const dm=Math.hypot(a.x-m.x,a.y-m.y);if(dm<dist*1.2){x.strokeStyle=`rgba(200,150,45,${(1-dm/(dist*1.2))*.7})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(m.x,m.y);x.stroke()}
    x.fillStyle="rgba(15,140,140,.7)";x.beginPath();x.arc(a.x,a.y,a.r,0,7);x.fill()}}
  function loop(){if(!on||!vis)return;frame();raf=requestAnimationFrame(loop)}
@@ -892,11 +897,12 @@ function sparkles(sc){const x=sc.getContext("2d");let W,H,on=true;const S=[];
  const fit=()=>{const r=sc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;sc.width=W*d;sc.height=H*d;x.setTransform(d,0,0,d,0,0)};fit();addEventListener("resize",fit);
  for(let i=0;i<64;i++)S.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,v:Math.random()*.0006+.0002,p:Math.random()*6.28,t:i%7===0?2:i%2});
  const hex=(px,py,r)=>{x.beginPath();for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6;x.lineTo(px+r*Math.cos(a),py+r*Math.sin(a))}x.closePath()};
- (function draw(){if(!on||!document.body.contains(sc))return;x.clearRect(0,0,W,H);const tt=performance.now()/1000;
+ let vis=true,run=false;function draw(){run=false;if(!on||!vis||!document.body.contains(sc))return;x.clearRect(0,0,W,H);const tt=performance.now()/1000;
   for(const s of S){s.y-=s.v;s.x+=Math.sin(tt+s.p)*.0003;if(s.y<-.03){s.y=1.03;s.x=Math.random()}const a=.3+.5*Math.sin(tt*1.6+s.p),px=s.x*W,py=s.y*H;
    if(s.t===2){x.strokeStyle=`rgba(255,255,255,${Math.max(a,0)*.85})`;x.lineWidth=1.2;hex(px,py,s.r*6+6);x.stroke();continue}
    const g=x.createRadialGradient(px,py,0,px,py,s.r*5),c=s.t?"255,214,120":"255,255,255";g.addColorStop(0,`rgba(${c},${Math.max(a,0)})`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.beginPath();x.arc(px,py,s.r*5,0,7);x.fill()}
-  requestAnimationFrame(draw)})()}
+  run=true;requestAnimationFrame(draw)}
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!run){run=true;requestAnimationFrame(draw)}}).observe(sc);draw()}
 /* seamless cross-faded video loop */
 let _vu;function vidUrl(){if(_vu)return _vu;if(!VID){_vu=VIDSRC;return _vu}try{const bin=atob(VID),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);_vu=URL.createObjectURL(new Blob([u],{type:"video/mp4"}))}catch(e){_vu="assets/nirmaan-theme.mp4"}return _vu}
 function hero(){const hv=$("#hv"),hv2=$("#hv2");if(!hv)return;const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -917,13 +923,13 @@ function route(){stopAnim();const k=pages[location.hash.slice(1)]?location.hash.
  const bc=$(".ban .cv");if(bc)stopAnim=net(bc,{n:40,dist:140,speed:.2});hero();
  const p=$("#poster");if(p)p.onclick=()=>{if(TRAILER_EMBED){p.innerHTML=`<iframe allow="autoplay; fullscreen" allowfullscreen src="${TRAILER_EMBED}${TRAILER_EMBED.includes("?")?"&":"?"}autoplay=1"></iframe>`;p.onclick=null;p.style.cursor="default"}else{p.classList.add("nt");setTimeout(()=>p.classList.remove("nt"),2600)}};
  fitTeam();requestAnimationFrame(fitTeam);reveal();lazyImgs()}
-function lazyImgs(){const im=[...document.querySelectorAll("#app img[data-src]")];const set=e=>{e.src=e.dataset.src;e.removeAttribute("data-src")};if(!window.IntersectionObserver){im.forEach(set);return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);set(e.target)}}),{rootMargin:"300px"});im.forEach(e=>io.observe(e))}
+function lazyImgs(){const im=[...document.querySelectorAll("#app img[data-src]")];const set=e=>{e.src=e.dataset.src;e.removeAttribute("data-src")};if(!window.IntersectionObserver){im.forEach(set);return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);set(e.target)}}),{rootMargin:"1200px 0px"});im.forEach(e=>io.observe(e))}
 function reveal(){const els=document.querySelectorAll("#app .rv");if(!window.IntersectionObserver){els.forEach(e=>{e.classList.add("in");e.querySelectorAll("[data-n]").forEach(n=>n.textContent=n.dataset.n)});return}
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");cu(e.target);io.unobserve(e.target)}}),{threshold:.08});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");cu(e.target);io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px 120px 0px"});
  const cu=el=>el.querySelectorAll("[data-n]").forEach(n=>{const to=+n.dataset.n,t0=performance.now();(function f(now){const p=Math.min(1,(now-t0)/1400),e=1-Math.pow(1-p,3);n.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)})(t0)});
  els.forEach(el=>{el.style.setProperty("--d",([...el.parentNode.children].indexOf(el)%5)*.07+"s");io.observe(el)})}
 $("#burger").onclick=()=>{const o=$("#notch").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
-addEventListener("scroll",()=>{const h=document.documentElement,pr=$("#prog");pr.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,h.scrollHeight-innerHeight))})`;$("#notch").classList.toggle("sm",scrollY>40);const hr=$("#hero");$("#top").classList.toggle("show",scrollY>(hr?hr.offsetHeight:500))},{passive:true});
+let sk=0;addEventListener("scroll",()=>{if(sk)return;sk=requestAnimationFrame(()=>{sk=0;const h=document.documentElement,pr=$("#prog");pr.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,h.scrollHeight-innerHeight))})`;$("#notch").classList.toggle("sm",scrollY>40);const hr=$("#hero");$("#top").classList.toggle("show",scrollY>(hr?hr.offsetHeight:500))})},{passive:true});
 $("#top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 document.addEventListener("click",e=>{if(!e.target.closest("#notch"))$("#notch").classList.remove("open")});
 let lI=0;
@@ -936,7 +942,17 @@ function openSub(i){dI=(i+SUB.length)%SUB.length;const [ic,n,tg]=SUB[dI];$("#dlg
 function closeSub(){const d=$("#dlg");d.classList.remove("on");d.setAttribute("aria-hidden","true");document.body.style.overflow=""}
 document.addEventListener("click",e=>{const h=e.target.closest("[data-sub]");if(h){openSub(+h.dataset.sub);return}if(e.target.id==="dlg"||e.target.closest("#dlgx"))closeSub();if(e.target.closest("#dlgp"))openSub(dI-1);if(e.target.closest("#dlgn"))openSub(dI+1)});
 document.addEventListener("keydown",e=>{const on=$("#dlg").classList.contains("on");if(on){if(e.key==="Escape")closeSub();if(e.key==="ArrowLeft")openSub(dI-1);if(e.key==="ArrowRight")openSub(dI+1)}else if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.sub!==undefined){e.preventDefault();openSub(+e.target.dataset.sub)}});
-setInterval(tick,1000);try{history.scrollRestoration="manual"}catch(e){}
+setInterval(tick,1000);
+/* perf: pause infinite CSS animations while their element is off-screen */
+{const SEL=".orb,.art,.bh,.hx,.pho,.pill,.pc,.mapx,.mchip,.lgs,.gold,h2.al em,h2.t em,.hd em,.hero .k2,.cd,.mq,.scr,.poster",seen=new WeakSet();
+ const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("paused",!e.isIntersecting)),{rootMargin:"120px"});
+ const hio=new IntersectionObserver(es=>es.forEach(e=>{const vs=[...document.querySelectorAll("#hero video")];if(e.isIntersecting)vs.forEach(v=>{if(v.dataset.rs){delete v.dataset.rs;v.play().catch(()=>{})}});else vs.forEach(v=>{if(!v.paused){v.dataset.rs="1";v.pause()}})}),{rootMargin:"60px"});
+ const scan=()=>{document.querySelectorAll(SEL).forEach(el=>{if(!seen.has(el)){seen.add(el);pio.observe(el)}});const hh=document.querySelector("#hero");if(hh&&!seen.has(hh)){seen.add(hh);hio.observe(hh)}};
+ /* freeze decorative loops while the page is actually scrolling, resume right after */
+ {let st=0;const de=document.documentElement;addEventListener("scroll",()=>{if(!de.classList.contains("scrolling"))de.classList.add("scrolling");clearTimeout(st);st=setTimeout(()=>de.classList.remove("scrolling"),160)},{passive:true})}
+ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;scan()})}).observe(document.body,{childList:true,subtree:true});scan()}
+/* perf: warm the image cache when idle so nothing pops in while scrolling */
+addEventListener("load",()=>{const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;const u=[...new Set(Object.values(IMG))].filter(x=>/\.(webp|png|jpe?g)$/i.test(x));let i=0;const ric=window.requestIdleCallback||(f=>setTimeout(f,250));(function n(){ric(()=>{for(let k=0;k<2&&i<u.length;k++){const im=new Image();im.decoding="async";im.src=u[i++]}if(i<u.length)n()})})()});try{history.scrollRestoration="manual"}catch(e){}
 addEventListener("hashchange",()=>{closeSub();closeLb();route()});document.addEventListener("click",e=>{const l=e.target.closest&&e.target.closest('a[href^="#"]');if(l&&l.getAttribute("href")===(location.hash||"#home")){scrollTo({top:0,behavior:"smooth"});$("#notch").classList.remove("open")}});route();
 (()=>{let seen=0;try{seen=sessionStorage.getItem("tb")}catch(e){}const b=$("#boot");if(seen){b.remove();return}try{sessionStorage.setItem("tb","1")}catch(e){}let gone=0;const go=()=>{if(gone)return;gone=1;b.classList.add("off");setTimeout(()=>b.remove(),500)};const hi=document.querySelector("#vl img");if(hi&&!hi.complete){hi.addEventListener("load",go,{once:true});hi.addEventListener("error",go,{once:true});setTimeout(go,2500)}else requestAnimationFrame(()=>requestAnimationFrame(go))})();
 /* live map: load only when the visitor asks for it or scrolls close to it */
