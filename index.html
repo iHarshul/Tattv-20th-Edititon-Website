@@ -729,7 +729,7 @@ footer .lgs.fl .flogo{width:100%;height:auto}
 .ak{font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:.9rem;color:#0b3d44}
 .ak em{font-style:normal;color:#0f9b9a}.ak i{font-style:normal;color:#b8922a}
 .kc p{margin:6px 0 0;line-height:1.45}.kc p strong{color:#a77f17}
-.bk{background:rgba(250,225,140,.35);border-color:rgba(184,146,42,.7)}.bk span{font-weight:700;flex:1}.bk i{font-style:normal;font-size:1.3rem}
+.bk{background:rgba(250,225,140,.35);border-color:rgba(184,146,42,.7)}.bk span{font-weight:700;flex:1}.bk{position:relative;overflow:hidden;min-height:66px}.bk .bi{position:absolute;right:26px;bottom:-34px;width:104px;height:104px;filter:drop-shadow(0 3px 4px rgba(60,40,10,.28));pointer-events:none}
 .bk .at{color:#7a5a12}
 .pc{flex-wrap:wrap;gap:10px 22px;border-color:rgba(15,155,154,.4)}.pc .ak{flex:1;min-width:0;text-align:left}.pc .at{flex:0 0 150px}
 .ag-ps{flex:0 0 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:6px}
@@ -737,7 +737,7 @@ footer .lgs.fl .flogo{width:100%;height:auto}
 .ap strong{color:#a77f17;font-size:1.02rem}.ap span{font-weight:700;font-size:.8rem;line-height:1.3}.ap small{font-size:.78rem;opacity:.85}
 .mayor{background:linear-gradient(90deg,#f2fbfa,#9ff0dd);border-color:#35c2bb}.mayor span{font-weight:700;color:#10456a}
 .ag>.bk{padding:14px 26px}
-@media(max-width:700px){.asn{flex-direction:column;padding:10px;gap:10px}.avl{flex:0 0 auto;padding:10px}.avl span{writing-mode:horizontal-tb;transform:none;letter-spacing:.3em;font-size:.82rem}.ar{flex-direction:column;gap:2px}.ar b,.at{flex:0 0 auto}.ac{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}.bk{flex-direction:row;flex-wrap:wrap;align-items:center}.ag-ps{grid-template-columns:1fr 1fr}.ak{letter-spacing:.2em;font-size:.8rem}}
+@media(max-width:700px){.asn{flex-direction:column;padding:10px;gap:10px}.avl{flex:0 0 auto;padding:10px}.avl span{writing-mode:horizontal-tb;transform:none;letter-spacing:.3em;font-size:.82rem}.ar{flex-direction:column;gap:2px}.ar b,.at{flex:0 0 auto}.ac{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}.bk{flex-direction:row;flex-wrap:wrap;align-items:center}.ag-ps{grid-template-columns:1fr 1fr}.ak{letter-spacing:.2em;font-size:.8rem}.bk{padding-right:92px}.bk .bi{width:76px;height:76px;right:10px;bottom:-26px}}
 </style></head><body>
 <div id="boot"><div class="bx"><div class="rg"><img alt="" src="img/logo.webp"></div><b>INITIALISING</b><i></i></div></div>
 <header class="notch" id="notch">
@@ -956,9 +956,9 @@ team:()=>ban("Team")+`<section class="sec"><div class="wrap wide">${hd("// Guida
 "previous-edition":()=>ban("Previous Edition")+`<section class="sec"><div class="wrap"><div class="lab rv" style="margin-top:0">Tattv 19th Edition · Utkarshan</div>${hd("// Keynote","Keynote <em class='gold'>Speakers</em>")}${sps(PREV.key,"sg")}
  ${hd("// Panel","Panel Discussion <em class='gold'>TechnoTarang</em>")}${sps(PREV.p1,"sg")}${hd("// Panel","Panel Discussion <em class='gold'>Utpaadan360</em>")}${sps(PREV.p2,"sg")}</div></section>
 <section class="sec"><div class="wrap">${hd("// Tattv 19th Edition","Past <em class='gold'>Glimpses</em>")}</div>${glim()}</section>`,
-agenda:()=>{const row=(t,x)=>`<div class="ar"><b>${t}</b><span>${x}</span></div>`,
+agenda:()=>{const CUP=`<svg class="bi" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cg1" x1="0" x2="1"><stop offset="0" stop-color="#d9dfe2"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#b9c3c8"/></linearGradient><linearGradient id="cg2" x1="0" x2="1"><stop offset="0" stop-color="#c7cfd3"/><stop offset=".5" stop-color="#f4f7f8"/><stop offset="1" stop-color="#aab5bb"/></linearGradient><radialGradient id="cg3" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#9a6335"/><stop offset="1" stop-color="#4a2a12"/></radialGradient></defs><ellipse cx="60" cy="96" rx="52" ry="13" fill="url(#cg2)"/><ellipse cx="60" cy="93" rx="40" ry="8" fill="#e8eef0"/><path d="M96 52c18-4 22 22 2 26-5 1-9 0-12-1" fill="none" stroke="url(#cg1)" stroke-width="8" stroke-linecap="round"/><path d="M24 44h72v14c0 22-14 34-36 34S24 80 24 58z" fill="url(#cg1)"/><ellipse cx="60" cy="44" rx="36" ry="9" fill="#f2f5f6"/><ellipse cx="60" cy="45" rx="31" ry="6.5" fill="url(#cg3)"/><ellipse cx="52" cy="43.5" rx="14" ry="2" fill="#c89a6a" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".85"><path d="M46 34c-6-7 6-10 0-18"/><path d="M62 34c-6-7 6-10 0-20"/><path d="M78 34c-6-7 6-10 0-18"/></g></svg>`,PLATE=`<svg class="bi" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="pg1" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bcc7cc"/></radialGradient><linearGradient id="pg2" x1="0" x2="1"><stop offset="0" stop-color="#8e999e"/><stop offset=".5" stop-color="#f1f4f5"/><stop offset="1" stop-color="#8e999e"/></linearGradient></defs><circle cx="60" cy="62" r="40" fill="url(#pg1)"/><circle cx="60" cy="62" r="29" fill="#f6f9fa" stroke="#cdd6da" stroke-width="2"/><circle cx="60" cy="62" r="22" fill="none" stroke="#e1e8ea" stroke-width="1.5"/><g fill="url(#pg2)"><rect x="8" y="30" width="4" height="58" rx="2"/><rect x="3" y="26" width="3" height="20" rx="1.5"/><rect x="9.5" y="22" width="3" height="22" rx="1.5"/><rect x="14" y="26" width="3" height="20" rx="1.5"/><rect x="3" y="40" width="14" height="8" rx="3"/><path d="M110 22c8 6 8 34-2 40v28a3 3 0 0 1-6 0V62c-6-6-6-32 2-40z"/></g></svg>`,row=(t,x)=>`<div class="ar"><b>${t}</b><span>${x}</span></div>`,
 kn=(t,i,lbl)=>{const [n,r,c]=KEYNOTE[i];return `<div class="ac kc"><b class="at">${t}</b><div><div class="ak">Keynote <i>-</i> <em>${lbl}</em></div><p><strong>${n}</strong> | ${r}, ${c}</p></div></div>`},
-br=(t,x,ic)=>`<div class="ac bk"><b class="at">${t}</b><span>${x}</span><i>${ic||"☕"}</i></div>`,
+br=(t,x,ic)=>`<div class="ac bk"><b class="at">${t}</b><span>${x}</span>${ic||CUP}</div>`,
 pn=(t,i)=>{const [ti,L]=PANELS[i];return `<div class="ac pc"><b class="at">${t}</b><div class="ak">Panel Discussion <i>-</i> <em>${ti}</em></div><div class="ag-ps">${L.map(([n,r,c])=>`<div class="ap"><strong>${n}</strong><span>${r}</span><small>${c}</small></div>`).join("")}</div></div>`};
 return ban("Event Agenda")+`<section class="sec"><div class="wrap"><div class="lab rv" style="margin-top:0">TATTV ’26 · 20th Edition · 19 December 2026 · SIOM, Nashik</div>
 <div class="ag">
@@ -966,7 +966,7 @@ return ban("Event Agenda")+`<section class="sec"><div class="wrap"><div class="l
 ${row("09:30 – 09:40","Introduction and Corporate Video")}${row("09:40 – 09:50","Lighting of the Lamp")}${row("09:50 – 10:00","Welcome Address - Dr. Vandana Sonwaney, Director, SIOM")}${row("10:00 – 10:05","Welcome Address - Dr. Madan Jagtap, Faculty Incharge, Tattv ’26")}
 ${kn("10:05 – 10:55",0,"QULTURE")}${kn("10:55 – 11:45",1,"LOGILINK")}${br("11:45 – 12:00","Networking Break")}${pn("12:00 – 13:15",0)}
 </div></div>
-${br("13:15 – 14:15","<strong>Midday Break</strong> &nbsp;Lunch","🍽")}
+${br("13:15 – 14:15","<strong>Midday Break</strong> &nbsp;Lunch",PLATE)}
 <div class="asn"><div class="avl"><span>Afternoon Session</span></div><div class="abd">
 ${pn("14:15 – 15:15",1)}${row("15:15 – 15:30","Activity")}${pn("15:30 – 16:30",2)}${br("16:30 – 16:40","Networking Break")}${kn("16:40 – 17:30",2,"ECODHARA")}
 <div class="ac mayor"><b class="at">17:30 – 17:45</b><span>Address by the Hon’ble Mayor of Nashik - <strong>Smt. Himgauri Aher-Adke</strong></span></div>
