@@ -717,6 +717,27 @@ footer .lgs.fl .flogo{width:100%;height:auto}
 .smk{position:absolute;left:.5cqw;top:-45cqw;width:1.5cqw;height:1.5cqw;margin:-.75cqw 0 0 -.75cqw;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fff,#d6dcdf 55%,#a7b1b5);opacity:0;animation:puff 3.3s ease-out infinite;pointer-events:none}
 @keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.35)}12%{opacity:.85}100%{opacity:0;transform:translate(-11cqw,-3.4cqw) scale(2.4)}}
 .stag{display:block;margin:0 0 16px;font-weight:800;font-size:1.05rem;line-height:1.2;letter-spacing:.14em;text-align:center;background:linear-gradient(90deg,#b8922a 0%,#f3d27a 50%,#b8922a 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#b8922a;animation:stagsh 5s linear infinite}@keyframes stagsh{to{background-position:-200% 0}}
+.ag{display:flex;flex-direction:column;gap:22px;margin-top:26px}
+.asn{display:flex;gap:16px;border:1.5px solid rgba(15,155,154,.35);border-radius:26px;padding:14px;background:rgba(255,255,255,.55);box-shadow:0 10px 34px rgba(15,155,154,.12)}
+.avl{flex:0 0 52px;border-radius:18px;background:linear-gradient(180deg,#7fe3dc,#35c2bb);display:flex;align-items:center;justify-content:center}
+.avl span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;letter-spacing:.42em;text-transform:uppercase;color:#0b3d44;font-size:.95rem;white-space:nowrap}
+.abd{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.ar{display:flex;gap:22px;padding:6px 10px;align-items:baseline;color:#0b3d44}
+.ar b,.at{flex:0 0 150px;font-weight:800;color:#0b3d44;font-variant-numeric:tabular-nums}
+.ar span{font-weight:700}
+.ac{border:1.5px solid rgba(184,146,42,.55);border-radius:18px;padding:14px 20px;display:flex;gap:22px;align-items:center;background:rgba(255,255,255,.7);color:#0b3d44}
+.ak{font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:.9rem;color:#0b3d44}
+.ak em{font-style:normal;color:#0f9b9a}.ak i{font-style:normal;color:#b8922a}
+.kc p{margin:6px 0 0;line-height:1.45}.kc p strong{color:#a77f17}
+.bk{background:rgba(250,225,140,.35);border-color:rgba(184,146,42,.7)}.bk span{font-weight:700;flex:1}.bk i{font-style:normal;font-size:1.3rem}
+.bk .at{color:#7a5a12}
+.pc{flex-wrap:wrap;gap:10px 22px;border-color:rgba(15,155,154,.4)}.pc .ak{flex:1;min-width:0;text-align:left}.pc .at{flex:0 0 150px}
+.ag-ps{flex:0 0 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:6px}
+.ap{border:1.5px solid rgba(15,155,154,.5);border-radius:16px;padding:10px 14px;background:rgba(127,227,220,.18);display:flex;flex-direction:column;gap:3px;text-align:left}
+.ap strong{color:#a77f17;font-size:1.02rem}.ap span{font-weight:700;font-size:.8rem;line-height:1.3}.ap small{font-size:.78rem;opacity:.85}
+.mayor{background:linear-gradient(90deg,#f2fbfa,#9ff0dd);border-color:#35c2bb}.mayor span{font-weight:700;color:#10456a}
+.ag>.bk{padding:14px 26px}
+@media(max-width:700px){.asn{flex-direction:column;padding:10px;gap:10px}.avl{flex:0 0 auto;padding:10px}.avl span{writing-mode:horizontal-tb;transform:none;letter-spacing:.3em;font-size:.82rem}.ar{flex-direction:column;gap:2px}.ar b,.at{flex:0 0 auto}.ac{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}.bk{flex-direction:row;flex-wrap:wrap;align-items:center}.ag-ps{grid-template-columns:1fr 1fr}.ak{letter-spacing:.2em;font-size:.8rem}}
 </style></head><body>
 <div id="boot"><div class="bx"><div class="rg"><img alt="" src="img/logo.webp"></div><b>INITIALISING</b><i></i></div></div>
 <header class="notch" id="notch">
@@ -935,7 +956,22 @@ team:()=>ban("Team")+`<section class="sec"><div class="wrap wide">${hd("// Guida
 "previous-edition":()=>ban("Previous Edition")+`<section class="sec"><div class="wrap"><div class="lab rv" style="margin-top:0">Tattv 19th Edition · Utkarshan</div>${hd("// Keynote","Keynote <em class='gold'>Speakers</em>")}${sps(PREV.key,"sg")}
  ${hd("// Panel","Panel Discussion <em class='gold'>TechnoTarang</em>")}${sps(PREV.p1,"sg")}${hd("// Panel","Panel Discussion <em class='gold'>Utpaadan360</em>")}${sps(PREV.p2,"sg")}</div></section>
 <section class="sec"><div class="wrap">${hd("// Tattv 19th Edition","Past <em class='gold'>Glimpses</em>")}</div>${glim()}</section>`,
-agenda:()=>ban("Event Agenda")+`<section class="sec"><div class="wrap"><div class="lab rv" style="margin-top:0">19 December 2026</div><div class="emp">Event agenda will be shared soon</div></div></section>`,
+agenda:()=>{const row=(t,x)=>`<div class="ar"><b>${t}</b><span>${x}</span></div>`,
+kn=(t,i,lbl)=>{const [n,r,c]=KEYNOTE[i];return `<div class="ac kc"><b class="at">${t}</b><div><div class="ak">Keynote <i>-</i> <em>${lbl}</em></div><p><strong>${n}</strong> | ${r}, ${c}</p></div></div>`},
+br=(t,x,ic)=>`<div class="ac bk"><b class="at">${t}</b><span>${x}</span><i>${ic||"☕"}</i></div>`,
+pn=(t,i)=>{const [ti,L]=PANELS[i];return `<div class="ac pc"><b class="at">${t}</b><div class="ak">Panel Discussion <i>-</i> <em>${ti}</em></div><div class="ag-ps">${L.map(([n,r,c])=>`<div class="ap"><strong>${n}</strong><span>${r}</span><small>${c}</small></div>`).join("")}</div></div>`};
+return ban("Event Agenda")+`<section class="sec"><div class="wrap"><div class="lab rv" style="margin-top:0">TATTV ’26 · 20th Edition · 19 December 2026 · SIOM, Nashik</div>
+<div class="ag">
+<div class="asn"><div class="avl"><span>Morning Session</span></div><div class="abd">
+${row("09:30 – 09:40","Introduction and Corporate Video")}${row("09:40 – 09:50","Lighting of the Lamp")}${row("09:50 – 10:00","Welcome Address - Dr. Vandana Sonwaney, Director, SIOM")}${row("10:00 – 10:05","Welcome Address - Dr. Madan Jagtap, Faculty Incharge, Tattv ’26")}
+${kn("10:05 – 10:55",0,"QULTURE")}${kn("10:55 – 11:45",1,"LOGILINK")}${br("11:45 – 12:00","Networking Break")}${pn("12:00 – 13:15",0)}
+</div></div>
+${br("13:15 – 14:15","<strong>Midday Break</strong> &nbsp;Lunch","🍽")}
+<div class="asn"><div class="avl"><span>Afternoon Session</span></div><div class="abd">
+${pn("14:15 – 15:15",1)}${row("15:15 – 15:30","Activity")}${pn("15:30 – 16:30",2)}${br("16:30 – 16:40","Networking Break")}${kn("16:40 – 17:30",2,"ECODHARA")}
+<div class="ac mayor"><b class="at">17:30 – 17:45</b><span>Address by the Hon’ble Mayor of Nashik - <strong>Smt. Himgauri Aher-Adke</strong></span></div>
+${row("17:45 – 17:50","Vote of thanks - Palash Shinde, Convener")}${br("17:50","Break, High Tea &amp; Event Closure")}
+</div></div></div></div></section>`},
 sponsors:()=>ban("Sponsors")+`<section class="sec" style="padding-bottom:28px"><div class="wrap">${hd("// Partners","Co-Title <em class='gold'>Partners</em>")}<div class="spg big">${SPONS.filter(x=>x[1]==="Co-Title Partner").map(x=>spCard(...x,1)).join("")}</div></div></section>
 <section class="sec" style="padding-top:28px"><div class="wrap">${hd("// With us","Our <em class='gold'>Partners</em>")}<div class="spg">${SPONS.filter(x=>x[1]!=="Co-Title Partner").map(x=>spCard(...x)).join("")}</div></div></section>`,
 registrations:()=>ban("Registrations")+regSec(),
