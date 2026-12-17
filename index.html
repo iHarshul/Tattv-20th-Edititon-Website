@@ -745,6 +745,33 @@ footer .lgs.fl .flogo{width:100%;height:auto}
 @media(max-width:700px){.pp{padding:22px 18px;border-radius:18px}}
 .cp{letter-spacing:.04em!important;text-transform:none!important;font-size:13.5px!important;line-height:1.6;padding-bottom:64px}
 @media(min-width:701px){.cp{padding-bottom:18px}}
+
+.agt{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin:8px 0 0}
+.ags{font-weight:600;color:#0b3d44;font-size:.95rem}.ags b{color:#0f7f7d}.ags b.lv{color:#d23a3a;animation:lvp 1.4s ease-in-out infinite}@keyframes lvp{50%{opacity:.45}}
+.agf{display:flex;gap:8px;flex-wrap:wrap}
+.agf button,.agall{font:inherit;font-weight:700;font-size:.85rem;letter-spacing:.04em;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(15,155,154,.45);background:rgba(255,255,255,.7);color:#0b3d44;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.agf button:hover,.agall:hover{transform:translateY(-1px);background:rgba(127,227,220,.4)}
+.agf button.on{background:linear-gradient(90deg,#35c2bb,#7fe3dc);border-color:#35c2bb}
+.agall{border-color:rgba(184,146,42,.6)}
+.ag .hid{display:none!important}
+.ar,.ac{position:relative;transition:box-shadow .25s,background .25s,border-color .25s}
+.ar{border-radius:14px}.ar:hover{background:rgba(127,227,220,.18)}
+.ac:hover{box-shadow:0 8px 22px rgba(15,155,154,.18)}
+.acal{position:absolute;top:50%;right:12px;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(15,155,154,.45);background:rgba(255,255,255,.9);color:#0f7f7d;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .2s,background .2s;padding:0;z-index:2}
+.ar:hover .acal,.ac:hover .acal,.acal:focus-visible{opacity:1}.acal:hover{background:#7fe3dc}
+@media(hover:none){.acal{opacity:.85}}
+.ac:not(.bk):not(.pc),.ar{padding-right:56px}
+.bk .acal{right:150px}.pc .acal{top:18px;transform:none}.mayor .acal,.kc .acal{right:12px}
+.atg{flex:0 0 100%;order:5;display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0 0;font:inherit;font-weight:800;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:#0f7f7d;cursor:pointer;text-align:left}
+.atg i{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .25s;margin-top:-3px}
+.pc.shut .atg i{transform:rotate(-45deg);margin-top:0}
+.pc .ag-ps{order:6}.pc.shut .ag-ps{display:none}
+.pc{padding-right:56px}
+.live{border-color:#d23a3a!important;box-shadow:0 0 0 3px rgba(210,58,58,.18),0 8px 22px rgba(210,58,58,.15)!important;background:rgba(255,240,240,.85)!important}
+.ar.live{border:1.5px solid #d23a3a}
+
+.next{box-shadow:0 0 0 2px rgba(184,146,42,.55)!important}
+@media(max-width:700px){.agt{flex-direction:column;align-items:flex-start}.agall{align-self:stretch}.acal{opacity:.9;top:10px;transform:none;right:10px}.bk .acal{right:100px;top:10px}.pc .acal{top:10px}.ac:not(.bk):not(.pc),.ar,.pc{padding-right:50px}.bk{padding-right:92px}}
 </style></head><body>
 <div id="boot"><div class="bx"><div class="rg"><img alt="" src="img/logo.webp"></div><b>INITIALISING</b><i></i></div></div>
 <header class="notch" id="notch">
@@ -991,6 +1018,7 @@ kn=(t,i,lbl)=>{const [n,r,c]=KEYNOTE[i];return `<div class="ac kc"><b class="at"
 br=(t,x,ic)=>`<div class="ac bk"><b class="at">${t}</b><span>${x}</span>${ic||CUP}</div>`,
 pn=(t,i)=>{const [ti,L]=PANELS[i];return `<div class="ac pc"><b class="at">${t}</b><div class="ak">Panel Discussion <i>-</i> <em>${ti}</em></div><div class="ag-ps">${L.map(([n,r,c])=>`<div class="ap"><strong>${n}</strong><span>${r}</span><small>${c}</small></div>`).join("")}</div></div>`};
 return ban("Event Agenda")+`<section class="sec"><div class="wrap"><div class="lab rv" style="margin-top:0">TATTV ’26 · 20th Edition · 19 December 2026 · SIOM, Nashik</div>
+<div class="agt"><div class="ags" id="agst" aria-live="polite"></div><div class="agf" role="tablist" aria-label="Filter agenda"><button class="on" data-f="all">All</button><button data-f="kc">Keynotes</button><button data-f="pc">Panels</button><button data-f="bk">Breaks</button></div><button class="agall" id="agall" type="button">Add full day to calendar</button></div>
 <div class="ag">
 <div class="asn"><div class="avl"><span>Morning Session</span></div><div class="abd">
 ${row("09:30 – 09:40","Introduction and Corporate Video")}${row("09:40 – 09:50","Lighting of the Lamp")}${row("09:50 – 10:00","Welcome Address - Dr. Vandana Sonwaney, Director, SIOM")}${row("10:00 – 10:05","Welcome Address - Dr. Madan Jagtap, Faculty Incharge, Tattv ’26")}
@@ -1054,12 +1082,50 @@ function hero(){const hv=$("#hv"),hv2=$("#hv2");if(!hv)return;const rm=matchMedi
 /* router */
 function fitTeam(){document.querySelectorAll(".vp .sps").forEach(g=>{const n=g.children.length,W=g.clientWidth,gap=24,nar=W<520,min=g.classList.contains("xs")?(nar?120:130):g.classList.contains("sm")?(nar?120:150):(nar?150:200);const mc=Math.max(1,Math.floor((W+gap)/(min+gap))),rows=Math.ceil(n/mc);g.style.setProperty("--c",Math.min(n,Math.ceil(n/rows)))})}
 let _ft;addEventListener("resize",()=>{clearTimeout(_ft);_ft=setTimeout(fitTeam,80)});
+
+function agendaInit(){
+ const root=document.querySelector(".ag");if(!root)return;
+ const DAY="2026-12-19",TZ="+05:30";
+ const items=[...root.querySelectorAll(".ar,.ac")];
+ const mins=t=>{const m=t.match(/(\d\d):(\d\d)/g)||[];const f=x=>{const [h,mi]=x.split(":").map(Number);return h*60+mi};const a=f(m[0]);return [a,m[1]?f(m[1]):a+30]};
+ const type=e=>e.classList.contains("kc")?"kc":e.classList.contains("pc")?"pc":e.classList.contains("bk")?"bk":"ot";
+ const title=e=>{const k=e.querySelector(".ak");if(k)return k.textContent.replace(/\s+/g," ").trim();const sp=e.querySelector("span");return sp?sp.textContent.replace(/\s+/g," ").trim():""};
+ const pad=n=>String(n).padStart(2,"0");
+ const utc=m=>{const t=m-330;const d=new Date(Date.UTC(2026,11,19,0,0)+t*60000);return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+"T"+pad(d.getUTCHours())+pad(d.getUTCMinutes())+"00Z"};
+ const ev=(it,i)=>["BEGIN:VEVENT","UID:tattv26-"+i+"@siom","DTSTAMP:20261201T000000Z","DTSTART:"+utc(it.s),"DTEND:"+utc(it.e),"SUMMARY:"+("Tattv ’26 – "+it.n).replace(/([,;])/g,"\\$1"),"LOCATION:SIOM\\, Nashik","DESCRIPTION:Tattv 20th Edition – Nirmaan | SIOM National Operations Summit","END:VEVENT"].join("\r\n");
+ const dl=(name,evs)=>{const b=new Blob(["BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Tattv 26//EN\r\nCALSCALE:GREGORIAN\r\n"+evs.join("\r\n")+"\r\nEND:VCALENDAR"],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+ const data=items.map((e,i)=>{const [s,en]=mins(e.querySelector("b").textContent);const o={el:e,s,e:en,n:title(e),t:type(e),i};e.dataset.t=o.t;
+  const b=document.createElement("button");b.type="button";b.className="acal";b.title="Add to calendar";b.setAttribute("aria-label","Add "+o.n+" to calendar");b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v5M9.5 15.5h5"/></svg>';
+  b.onclick=ev2=>{ev2.stopPropagation();dl("tattv26-"+(o.n.replace(/[^a-z0-9]+/gi,"-").slice(0,40)||"session")+".ics",[ev(o,i)])};
+  e.appendChild(b);
+  if(o.t==="pc"){e.classList.add("fold");const ps=e.querySelector(".ag-ps");const tg=document.createElement("button");tg.type="button";tg.className="atg";tg.setAttribute("aria-expanded","true");tg.innerHTML='<span>Panelists</span><i></i>';tg.onclick=()=>{const c=e.classList.toggle("shut");tg.setAttribute("aria-expanded",String(!c))};e.insertBefore(tg,ps)}
+  return o});
+ document.getElementById("agall").onclick=()=>dl("tattv26-full-agenda.ics",data.map(o=>ev(o,o.i)));
+ // filters
+ const fb=[...document.querySelectorAll(".agf button")];
+ fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.classList.toggle("on",x===b));const f=b.dataset.f;
+  data.forEach(o=>o.el.classList.toggle("hid",f!=="all"&&o.t!==f));
+  root.querySelectorAll(".asn").forEach(a=>a.classList.toggle("hid",!a.querySelector(".ar:not(.hid),.ac:not(.hid)")));
+  const mid=root.querySelector(":scope>.bk");if(mid)mid.classList.toggle("hid",f!=="all"&&f!=="bk")});
+ // live status
+ const st=document.getElementById("agst");
+ const paint=()=>{const ist=new Date(Date.now()+330*60000);const ds=ist.getUTCFullYear()+"-"+pad(ist.getUTCMonth()+1)+"-"+pad(ist.getUTCDate());const nm=ist.getUTCHours()*60+ist.getUTCMinutes();
+  data.forEach(o=>o.el.classList.remove("live","next"));
+  if(ds<DAY){const d=Math.round((Date.parse(DAY)-Date.parse(ds))/864e5);st.innerHTML='<b>'+(d===1?"Tomorrow":"In "+d+" days")+'</b> · Doors open 09:30, 19 Dec 2026';return}
+  if(ds>DAY){st.innerHTML='<b>Tattv ’26 has concluded</b> · Thank you for being part of Nirmaan';return}
+  const cur=data.find(o=>nm>=o.s&&nm<o.e);const nx=data.find(o=>o.s>nm);
+  if(cur){cur.el.classList.add("live");st.innerHTML='<b class="lv">● Live now</b> · '+cur.n.replace(/^Welcome Address - /,"Welcome – ")}
+  else if(nx){st.innerHTML='<b>Up next</b> · '+nx.n+' at '+pad(Math.floor(nx.s/60))+':'+pad(nx.s%60)}
+  else st.innerHTML='<b>Tattv ’26 has concluded</b>';
+  if(nx&&cur!==nx)nx.el.classList.add("next")};
+ paint();const iv=setInterval(()=>{if(!document.getElementById("agst")){clearInterval(iv);return}paint()},30000);
+}
 function route(){stopAnim();const k=pages[location.hash.slice(1)]?location.hash.slice(1):"home";$("#app").innerHTML=pages[k]();
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));document.title=(k==="home"?"":L[k]+" – ")+"Tattv 20th Edition – Nirmaan | National Operations Summit";
  $("#notch").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");scrollTo({top:0,left:0,behavior:"instant"});requestAnimationFrame(()=>scrollTo({top:0,left:0,behavior:"instant"}));tick();document.body.classList.toggle("p-contact",k==="contact-us");const ap=$("#app");ap.classList.remove("pg");void ap.offsetWidth;ap.classList.add("pg");
  const bc=$(".ban .cv");if(bc)stopAnim=net(bc,{n:40,dist:140,speed:.2});hero();
  const p=$("#poster");if(p)p.onclick=()=>{if(TRAILER_EMBED){p.innerHTML=`<iframe allow="autoplay; fullscreen" allowfullscreen src="${TRAILER_EMBED}${TRAILER_EMBED.includes("?")?"&":"?"}autoplay=1"></iframe>`;p.onclick=null;p.style.cursor="default"}else{p.classList.add("nt");setTimeout(()=>p.classList.remove("nt"),2600)}};
- fitTeam();requestAnimationFrame(fitTeam);reveal();lazyImgs()}
+ fitTeam();requestAnimationFrame(fitTeam);reveal();lazyImgs();if(k==="agenda")agendaInit()}
 function lazyImgs(){const im=[...document.querySelectorAll("#app img[data-src]")];const set=e=>{e.src=e.dataset.src;e.removeAttribute("data-src")};if(!window.IntersectionObserver){im.forEach(set);return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);set(e.target)}}),{rootMargin:"1200px 0px"});im.forEach(e=>io.observe(e))}
 function reveal(){const els=document.querySelectorAll("#app .rv");if(!window.IntersectionObserver){els.forEach(e=>{e.classList.add("in");e.querySelectorAll("[data-n]").forEach(n=>n.textContent=n.dataset.n)});return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");cu(e.target);io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px 120px 0px"});
